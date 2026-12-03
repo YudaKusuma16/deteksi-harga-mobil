@@ -1106,11 +1106,14 @@ function formatCompactIDR(val) {
   return 'Rp ' + (n / 1_000_000).toFixed(1) + ' Jt'
 }
 
+const API_BASE = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/+$/, '')
+const apiUrl = (path) => `${API_BASE}${path}`
+
 async function loadInitialCatalogAndMetadata() {
   try {
     const [metaRes, catRes] = await Promise.all([
-      fetch('/api/metadata'),
-      fetch('/api/catalog')
+      fetch(apiUrl('/api/metadata')),
+      fetch(apiUrl('/api/catalog'))
     ])
     if (metaRes.ok) {
       const mData = await metaRes.json()
@@ -1131,7 +1134,7 @@ async function submitDetection() {
   syncAnnualIncome()
   isLoading.value = true
   try {
-    const res = await fetch('/api/detect-and-recommend', {
+    const res = await fetch(apiUrl('/api/detect-and-recommend'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(form)
@@ -1151,7 +1154,7 @@ async function submitDetection() {
 async function openMarketInsights() {
   currentPage.value = 'market'
   try {
-    const res = await fetch('/api/analytics')
+    const res = await fetch(apiUrl('/api/analytics'))
     if (res.ok) {
       analyticsData.value = await res.json()
     }
@@ -1280,7 +1283,7 @@ async function sendChatMessage() {
   }
 
   try {
-    const res = await fetch('/api/chat', {
+    const res = await fetch(apiUrl('/api/chat'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ message: text, context: ctxPayload })
