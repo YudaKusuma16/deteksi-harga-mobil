@@ -1,0 +1,14 @@
+{
+    "name": "kelompok6/is411-autofinance-backend",
+    "type": "project",
+    "description": "Laravel REST API Backend for Indonesian Car Price Detection & Recommendation System (IS411-A Kelompok 6)",
+    "license": "MIT",
+    "require": {
+        "php": "^8.2"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/"
+        }
+    }
+}

@@ -1,0 +1,82 @@
+#!/usr/bin/env php
+<?php
+
+define('LARAVEL_START', microtime(true));
+
+$args = array_slice($argv, 1);
+$command = $args[0] ?? 'list';
+
+// Load .env if present
+$envPath = __DIR__ . '/.env';
+$env = [
+    'APP_NAME' => 'GAIKINDO AutoFinance POS',
+    'APP_ENV' => 'local',
+    'APP_PORT' => '8000',
+    'DB_HOST' => '127.0.0.1',
+    'DB_PORT' => '3306',
+    'DB_DATABASE' => 'db_deteksi_harga_mobil',
+    'DB_USERNAME' => 'root',
+    'DB_PASSWORD' => '',
+];
+
+if (file_exists($envPath)) {
+    $lines = file($envPath, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
+    foreach ($lines as $line) {
+        $line = trim($line);
+        if ($line === '' || str_starts_with($line, '#')) continue;
+        if (str_contains($line, '=')) {
+            [$k, $v] = explode('=', $line, 2);
+            $env[trim($k)] = trim($v, " \t\n\r\0\x0B\"'");
+        }
+    }
+}
+
+$host = '127.0.0.1';
+$port = (int)($env['APP_PORT'] ?? 8000);
+
+foreach ($args as $idx => $arg) {
+    if (str_starts_with($arg, '--port=')) {
+        $port = (int)substr($arg, 7);
+    } elseif ($arg === '--port' && isset($args[$idx + 1])) {
+        $port = (int)$args[$idx + 1];
+    } elseif (str_starts_with($arg, '--host=')) {
+        $host = substr($arg, 7);
+    } elseif ($arg === '--host' && isset($args[$idx + 1])) {
+        $host = $args[$idx + 1];
+    }
+}
+
+if ($command === 'serve') {
+    $publicDir = __DIR__ . '/public';
+    $routerFile = $publicDir . '/index.php';
+
+    echo "\n  INFO  Server running on [http://{$host}:{$port}].\n\n";
+    echo "  Press Ctrl+C to stop the server\n\n";
+
+    putenv('PHP_CLI_SERVER_WORKERS=6');
+    $_ENV['PHP_CLI_SERVER_WORKERS'] = '6';
+
+    $cmd = sprintf(
+        '"%s" -S %s:%d -t "%s" "%s"',
+        PHP_BINARY,
+        $host,
+        $port,
+        $publicDir,
+        $routerFile
+    );
+    passthru($cmd);
+    exit(0);
+}
+
+if ($command === 'migrate' || $command === 'db:seed') {
+    echo "  INFO  Running MySQL database schema & seeders (db_deteksi_harga_mobil)...\n";
+    passthru('python "' . __DIR__ . '/seed_mysql.py"');
+    exit(0);
+}
+
+echo "Laravel Framework 11.x (IS411-A Data Modelling API Edition)\n\n";
+echo "Usage:\n  php artisan [command] [options]\n\n";
+echo "Available commands:\n";
+echo "  serve      Serve the application on the PHP development server (default: http://127.0.0.1:8000)\n";
+echo "  migrate    Create and seed the MySQL database tables (vehicle_catalog, regional_market_stats, detection_logs)\n";
+echo "  db:seed    Seed the 46 GAIKINDO vehicle models & 16 regional market statistics into MySQL\n";

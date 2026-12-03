@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 310" width="100%" height="100%">
+  <defs>
+    <linearGradient id="studioBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F244A"/>
+      <stop offset="55%" stop-color="#050B18"/>
+      <stop offset="100%" stop-color="#04070D"/>
+    </linearGradient>
+    <radialGradient id="spotLight" cx="50%" cy="32%" r="60%">
+      <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.32"/>
+      <stop offset="60%" stop-color="#1D4ED8" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="floorShadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.85"/>
+      <stop offset="70%" stop-color="#000000" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="carBodyGrad" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#BFDBFE"/>
+      <stop offset="28%" stop-color="#3B82F6"/>
+      <stop offset="82%" stop-color="#1D4ED8"/>
+      <stop offset="100%" stop-color="#090D16"/>
+    </linearGradient>
+    <linearGradient id="rimHighlight" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.55"/>
+      <stop offset="50%" stop-color="#BFDBFE" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.25"/>
+    </linearGradient>
+    <linearGradient id="glassGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1E293B"/>
+      <stop offset="45%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+    <linearGradient id="creaseGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="45%" stop-color="#FFFFFF" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="alloyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F1F5F9"/>
+      <stop offset="50%" stop-color="#64748B"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3.5" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+
+  <!-- Studio Backdrop -->
+  <rect width="640" height="310" fill="url(#studioBg)"/>
+  <rect width="640" height="310" fill="url(#spotLight)"/>
+
+  <!-- Subtle Showroom Grid Floor Horizon -->
+  <line x1="0" y1="238" x2="640" y2="238" stroke="#334155" stroke-width="1" stroke-opacity="0.4"/>
+  <path d="M 0 285 L 640 285" stroke="#3B82F6" stroke-width="0.6" stroke-opacity="0.25"/>
+
+  <!-- Watermark Typography in Studio Background -->
+  <text x="34" y="64" font-family="Arial, sans-serif" font-weight="900" font-size="34" fill="#FFFFFF" fill-opacity="0.06" letter-spacing="3">BYD</text>
+  <text x="36" y="92" font-family="Arial, sans-serif" font-weight="800" font-size="18" fill="#BFDBFE" fill-opacity="0.18" letter-spacing="1.5">SEAL</text>
+
+  <!-- Top Right Badge -->
+  <rect x="488" y="22" width="128" height="24" rx="12" fill="#0F172A" fill-opacity="0.75" stroke="#10B981" stroke-width="1.2"/>
+  <text x="552" y="38" font-family="Arial, sans-serif" font-weight="700" font-size="10" fill="#10B981" text-anchor="middle" letter-spacing="1">BEV ELECTRIC</text>
+
+  <!-- Vehicle Render -->
+  <ellipse cx="320" cy="252" rx="245" ry="16" fill="url(#floorShadow)"/>
+  
+  <path d="M 74 206 L 70 180 Q 74 160 104 152 L 188 138 L 256 96 Q 278 86 312 86 L 424 88 Q 456 90 492 126 L 554 142 Q 572 150 570 182 L 564 212 Q 558 224 536 224 L 96 224 Q 76 222 74 206 Z" fill="url(#carBodyGrad)" stroke="url(#rimHighlight)" stroke-width="1.5"/>
+  <path d="M 88 219 L 552 219 L 548 225 L 92 225 Z" fill="#090D16" opacity="0.8"/>
+  <path d="M 264 98 L 202 136 L 336 136 L 336 94 L 292 94 Z M 348 94 L 348 136 L 478 136 L 435 98 Q 418 94 348 94 Z" fill="url(#glassGrad)" stroke="#94A3B8" stroke-width="0.8" stroke-opacity="0.45"/>
+  <path d="M 98 170 Q 320 158 555 162" stroke="url(#creaseGrad)" stroke-width="2" fill="none" opacity="0.8"/>
+  <path d="M 72 172 L 114 162 L 108 176 L 71 180 Z" fill="#E0F2FE" filter="url(#glow)"/><path d="M 548 152 L 568 158 L 566 174 L 544 168 Z" fill="#EF4444" filter="url(#glow)"/>
+  
+    <g>
+      <circle cx="176" cy="224" r="43" fill="#050811"/>
+      <circle cx="176" cy="224" r="39" fill="#111827" stroke="#334155" stroke-width="2"/>
+      <circle cx="176" cy="224" r="28" fill="url(#alloyGrad)" stroke="#E2E8F0" stroke-width="1.5"/>
+      <circle cx="176" cy="224" r="9" fill="#0F172A" stroke="#94A3B8" stroke-width="1.5"/>
+      <line x1="150" y1="224" x2="202" y2="224" stroke="#CBD5E1" stroke-width="2.5"/>
+      <line x1="176" y1="198" x2="176" y2="250" stroke="#CBD5E1" stroke-width="2.5"/>
+      <line x1="158" y1="206" x2="194" y2="242" stroke="#94A3B8" stroke-width="2"/>
+      <line x1="158" y1="242" x2="194" y2="206" stroke="#94A3B8" stroke-width="2"/>
+    </g>
+    
+  
+    <g>
+      <circle cx="468" cy="224" r="43" fill="#050811"/>
+      <circle cx="468" cy="224" r="39" fill="#111827" stroke="#334155" stroke-width="2"/>
+      <circle cx="468" cy="224" r="28" fill="url(#alloyGrad)" stroke="#E2E8F0" stroke-width="1.5"/>
+      <circle cx="468" cy="224" r="9" fill="#0F172A" stroke="#94A3B8" stroke-width="1.5"/>
+      <line x1="442" y1="224" x2="494" y2="224" stroke="#CBD5E1" stroke-width="2.5"/>
+      <line x1="468" y1="198" x2="468" y2="250" stroke="#CBD5E1" stroke-width="2.5"/>
+      <line x1="450" y1="206" x2="486" y2="242" stroke="#94A3B8" stroke-width="2"/>
+      <line x1="450" y1="242" x2="486" y2="206" stroke="#94A3B8" stroke-width="2"/>
+    </g>
+    
+</svg>

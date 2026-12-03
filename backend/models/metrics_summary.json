@@ -1,0 +1,173 @@
+{
+  "cv_summary": [
+    {
+      "Model Algorithm": "Logistic Regression",
+      "CV Accuracy": "0.5063 +/- 0.0055",
+      "CV Precision": "0.7498 +/- 0.0027",
+      "CV Recall": "0.5129 +/- 0.0091",
+      "CV F1-Score": "0.6091 +/- 0.0068",
+      "CV ROC-AUC": "0.4991 +/- 0.0021",
+      "mean_acc": 0.506260569197666,
+      "mean_prec": 0.7498456188654139,
+      "mean_rec": 0.512876543089584,
+      "mean_f1": 0.6090843915324714,
+      "mean_auc": 0.49912738582189975
+    },
+    {
+      "Model Algorithm": "Random Forest",
+      "CV Accuracy": "0.5685 +/- 0.0093",
+      "CV Precision": "0.7512 +/- 0.0016",
+      "CV Recall": "0.6350 +/- 0.0169",
+      "CV F1-Score": "0.6881 +/- 0.0102",
+      "CV ROC-AUC": "0.4989 +/- 0.0010",
+      "mean_acc": 0.5684659297702284,
+      "mean_prec": 0.7511904940005965,
+      "mean_rec": 0.6350229560910814,
+      "mean_f1": 0.6881285321908347,
+      "mean_auc": 0.49890308505286834
+    },
+    {
+      "Model Algorithm": "XGBoost",
+      "CV Accuracy": "0.7463 +/- 0.0007",
+      "CV Precision": "0.7500 +/- 0.0002",
+      "CV Recall": "0.9927 +/- 0.0010",
+      "CV F1-Score": "0.8544 +/- 0.0005",
+      "CV ROC-AUC": "0.4982 +/- 0.0025",
+      "mean_acc": 0.7463148222447897,
+      "mean_prec": 0.7500156525644777,
+      "mean_rec": 0.992668240723599,
+      "mean_f1": 0.8544481964357515,
+      "mean_auc": 0.4981660138859237
+    },
+    {
+      "Model Algorithm": "CatBoost",
+      "CV Accuracy": "0.7498 +/- 0.0001",
+      "CV Precision": "0.7501 +/- 0.0001",
+      "CV Recall": "0.9995 +/- 0.0001",
+      "CV F1-Score": "0.8570 +/- 0.0001",
+      "CV ROC-AUC": "0.4941 +/- 0.0041",
+      "mean_acc": 0.7498316428332433,
+      "mean_prec": 0.7501029438736686,
+      "mean_rec": 0.9994679911466381,
+      "mean_f1": 0.8570145546835771,
+      "mean_auc": 0.4941281997368865
+    }
+  ],
+  "test_metrics": [
+    {
+      "Model Algorithm": "Logistic Regression",
+      "Accuracy": 0.5054122811393226,
+      "Precision": 0.750660534298855,
+      "Recall": 0.5101077270913685,
+      "F1-Score": 0.6074355624183395,
+      "ROC-AUC Score": 0.5001240352815126
+    },
+    {
+      "Model Algorithm": "Random Forest",
+      "Accuracy": 0.5616301691026089,
+      "Precision": 0.7512057877813505,
+      "Recall": 0.6214257215055193,
+      "F1-Score": 0.6801805080427978,
+      "ROC-AUC Score": 0.5047424013023399
+    },
+    {
+      "Model Algorithm": "XGBoost",
+      "Accuracy": 0.7472439766548611,
+      "Precision": 0.7501881868821197,
+      "Recall": 0.9940816597951855,
+      "F1-Score": 0.8550836550836551,
+      "ROC-AUC Score": 0.5023402349769616
+    },
+    {
+      "Model Algorithm": "CatBoost",
+      "Accuracy": 0.7497381154287425,
+      "Precision": 0.7500623845885113,
+      "Recall": 0.9994015161590637,
+      "F1-Score": 0.8569636493228795,
+      "ROC-AUC Score": 0.5061053954457982
+    }
+  ],
+  "tuning_results": [
+    {
+      "Tuned Model": "Random Forest (Tuned)",
+      "Best Hyperparameters": "{'n_estimators': 150, 'min_samples_split': 10, 'max_depth': 18, 'class_weight': 'balanced_subsample'}",
+      "Test Accuracy": 0.7146206414924926,
+      "Test Precision": 0.7507670775690369,
+      "Test Recall": 0.9274504588376113,
+      "Test F1-Score": 0.8298081213743864,
+      "Test ROC-AUC": 0.5051294556352628
+    },
+    {
+      "Tuned Model": "XGBoost (Tuned)",
+      "Best Hyperparameters": "{'scale_pos_weight': 0.55, 'n_estimators': 120, 'max_depth': 4, 'learning_rate': 0.03}",
+      "Test Accuracy": 0.7501371776325635,
+      "Test Precision": 0.7501371776325635,
+      "Test Recall": 1.0,
+      "Test F1-Score": 0.8572324355137523,
+      "Test ROC-AUC": 0.5014676003727936
+    },
+    {
+      "Tuned Model": "CatBoost (Tuned)",
+      "Best Hyperparameters": "{'scale_pos_weight': 0.7, 'learning_rate': 0.06, 'iterations': 150, 'depth': 6}",
+      "Test Accuracy": 0.7501371776325635,
+      "Test Precision": 0.7501371776325635,
+      "Test Recall": 1.0,
+      "Test F1-Score": 0.8572324355137523,
+      "Test ROC-AUC": 0.4991148530065751
+    }
+  ],
+  "cluster_profiles": [
+    {
+      "Cluster_ID": 0,
+      "Count": 35774,
+      "Mean_Age": 54.80647956616537,
+      "Median_Income": 142342313.0,
+      "Mean_Price": 339200257.17001176,
+      "Mean_PIR": 2.303145073415927,
+      "Mean_DSR": 0.6307629223880222,
+      "Credit_Rate": 0.7501537429418013,
+      "Top_Tier": "Mid",
+      "Top_Body": "SUV",
+      "Persona_Name": "Established Family Value Buyers"
+    },
+    {
+      "Cluster_ID": 1,
+      "Count": 19998,
+      "Mean_Age": 43.000200020002,
+      "Median_Income": 102013941.0,
+      "Mean_Price": 672792279.2279228,
+      "Mean_PIR": 6.305910787488154,
+      "Mean_DSR": 1.3316395903700655,
+      "Credit_Rate": 0.7494249424942494,
+      "Top_Tier": "Premium",
+      "Top_Body": "SUV",
+      "Persona_Name": "High-Leverage Aspirational Upgrading"
+    },
+    {
+      "Cluster_ID": 2,
+      "Count": 36897,
+      "Mean_Age": 31.68338889340597,
+      "Median_Income": 142352909.0,
+      "Mean_Price": 338299590.7526357,
+      "Mean_PIR": 2.295034518650056,
+      "Mean_DSR": 0.6284258737161145,
+      "Credit_Rate": 0.7507385424289238,
+      "Top_Tier": "Mid",
+      "Top_Body": "SUV",
+      "Persona_Name": "Young Career & First-Car Seekers"
+    },
+    {
+      "Cluster_ID": 3,
+      "Count": 7564,
+      "Mean_Age": 42.94672131147541,
+      "Median_Income": 2148070396.5,
+      "Mean_Price": 408819407.72078264,
+      "Mean_PIR": 0.20779335232770837,
+      "Mean_DSR": 0.05489775184142935,
+      "Credit_Rate": 0.7488101533580116,
+      "Top_Tier": "Premium",
+      "Top_Body": "SUV",
+      "Persona_Name": "Affluent Executive Buyers"
+    }
+  ]
+}

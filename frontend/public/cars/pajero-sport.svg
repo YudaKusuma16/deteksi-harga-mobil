@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 310" width="100%" height="100%">
+  <defs>
+    <linearGradient id="studioBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#111827"/>
+      <stop offset="55%" stop-color="#070A12"/>
+      <stop offset="100%" stop-color="#04070D"/>
+    </linearGradient>
+    <radialGradient id="spotLight" cx="50%" cy="32%" r="60%">
+      <stop offset="0%" stop-color="#CBD5E1" stop-opacity="0.32"/>
+      <stop offset="60%" stop-color="#475569" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="floorShadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.85"/>
+      <stop offset="70%" stop-color="#000000" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="carBodyGrad" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="28%" stop-color="#CBD5E1"/>
+      <stop offset="82%" stop-color="#475569"/>
+      <stop offset="100%" stop-color="#090D16"/>
+    </linearGradient>
+    <linearGradient id="rimHighlight" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.55"/>
+      <stop offset="50%" stop-color="#F8FAFC" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.25"/>
+    </linearGradient>
+    <linearGradient id="glassGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1E293B"/>
+      <stop offset="45%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+    <linearGradient id="creaseGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="45%" stop-color="#FFFFFF" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="alloyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F1F5F9"/>
+      <stop offset="50%" stop-color="#64748B"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3.5" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+
+  <!-- Studio Backdrop -->
+  <rect width="640" height="310" fill="url(#studioBg)"/>
+  <rect width="640" height="310" fill="url(#spotLight)"/>
+
+  <!-- Subtle Showroom Grid Floor Horizon -->
+  <line x1="0" y1="238" x2="640" y2="238" stroke="#334155" stroke-width="1" stroke-opacity="0.4"/>
+  <path d="M 0 285 L 640 285" stroke="#CBD5E1" stroke-width="0.6" stroke-opacity="0.25"/>
+
+  <!-- Watermark Typography in Studio Background -->
+  <text x="34" y="64" font-family="Arial, sans-serif" font-weight="900" font-size="34" fill="#FFFFFF" fill-opacity="0.06" letter-spacing="3">MITSUBISHI</text>
+  <text x="36" y="92" font-family="Arial, sans-serif" font-weight="800" font-size="18" fill="#F8FAFC" fill-opacity="0.18" letter-spacing="1.5">PAJERO SPORT</text>
+
+  <!-- Top Right Badge -->
+  <rect x="488" y="22" width="128" height="24" rx="12" fill="#0F172A" fill-opacity="0.75" stroke="#F59E0B" stroke-width="1.2"/>
+  <text x="552" y="38" font-family="Arial, sans-serif" font-weight="700" font-size="10" fill="#F59E0B" text-anchor="middle" letter-spacing="1">SUV SERIES</text>
+
+  <!-- Vehicle Render -->
+  <ellipse cx="320" cy="252" rx="235" ry="18" fill="url(#floorShadow)"/>
+  <path d="M 255 80 L 472 80 L 466 75 L 262 75 Z" fill="#CBD5E1" opacity="0.65"/>
+  <path d="M 88 205 L 82 175 Q 82 152 108 146 L 176 138 L 235 92 Q 248 83 272 82 L 455 82 Q 485 83 504 104 L 542 142 L 560 155 Q 572 165 570 192 L 564 212 Q 560 222 542 222 L 495 222 L 155 222 L 102 222 Q 88 220 88 205 Z" fill="url(#carBodyGrad)" stroke="url(#rimHighlight)" stroke-width="1.5"/>
+  <path d="M 96 218 L 555 218 L 552 224 L 100 224 Z" fill="#090D16" opacity="0.85"/>
+  <path d="M 244 94 L 192 136 L 325 136 L 325 92 L 266 92 Q 252 92 244 94 Z M 338 92 L 338 136 L 452 136 L 432 92 Z M 445 92 L 464 136 L 518 136 L 488 100 Q 475 92 445 92 Z" fill="url(#glassGrad)" stroke="#94A3B8" stroke-width="0.8" stroke-opacity="0.45"/>
+  <path d="M 115 166 Q 310 158 548 164" stroke="url(#creaseGrad)" stroke-width="2.2" fill="none" opacity="0.75"/>
+  <path d="M 84 166 L 122 158 L 116 174 L 83 176 Z" fill="#E0F2FE" filter="url(#glow)"/><path d="M 552 154 L 568 160 L 566 175 L 546 170 Z" fill="#EF4444" filter="url(#glow)"/>
+  
+    <g>
+      <circle cx="182" cy="222" r="46" fill="#050811"/>
+      <circle cx="182" cy="222" r="42" fill="#111827" stroke="#334155" stroke-width="2"/>
+      <circle cx="182" cy="222" r="30" fill="url(#alloyGrad)" stroke="#E2E8F0" stroke-width="1.5"/>
+      <circle cx="182" cy="222" r="10" fill="#0F172A" stroke="#94A3B8" stroke-width="1.5"/>
+      <line x1="154" y1="222" x2="210" y2="222" stroke="#CBD5E1" stroke-width="2.5"/>
+      <line x1="182" y1="194" x2="182" y2="250" stroke="#CBD5E1" stroke-width="2.5"/>
+      <line x1="162" y1="202" x2="202" y2="242" stroke="#94A3B8" stroke-width="2"/>
+      <line x1="162" y1="242" x2="202" y2="202" stroke="#94A3B8" stroke-width="2"/>
+    </g>
+    
+  
+    <g>
+      <circle cx="464" cy="222" r="46" fill="#050811"/>
+      <circle cx="464" cy="222" r="42" fill="#111827" stroke="#334155" stroke-width="2"/>
+      <circle cx="464" cy="222" r="30" fill="url(#alloyGrad)" stroke="#E2E8F0" stroke-width="1.5"/>
+      <circle cx="464" cy="222" r="10" fill="#0F172A" stroke="#94A3B8" stroke-width="1.5"/>
+      <line x1="436" y1="222" x2="492" y2="222" stroke="#CBD5E1" stroke-width="2.5"/>
+      <line x1="464" y1="194" x2="464" y2="250" stroke="#CBD5E1" stroke-width="2.5"/>
+      <line x1="444" y1="202" x2="484" y2="242" stroke="#94A3B8" stroke-width="2"/>
+      <line x1="444" y1="242" x2="484" y2="202" stroke="#94A3B8" stroke-width="2"/>
+    </g>
+    
+</svg>
